@@ -2,11 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<title>SQL 연습장 — 착한가격업소 데이터</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>솦의 SQL 연습장</title>
 <meta name="description" content="설치 없이 바로 쓰는 무료 SQL 연습장">
 <meta property="og:type" content="website">
 <meta property="og:title" content="솦의 SQL 연습장">
 <meta property="og:description" content="설치 없이 바로 쓰는 무료 SQL 연습장">
+<meta property="og:url" content="https://sql-playground-yesol.vercel.app/">
+<meta property="og:image" content="https://sql-playground-yesol.vercel.app/assets/profile.png">
 <link rel="icon" type="image/png" href="assets/profile.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,6 +156,23 @@
   .page-btn.active{background:var(--accent); color:#fff; border-color:var(--accent);}
   .page-btn:disabled{color:var(--border-table); background:var(--code-bg); cursor:default;}
   .meta{font-size:12px; color:var(--muted); margin-bottom:8px;}
+  #resultArea{min-height:120px;}
+  .mobile-hint{display:none; font-size:11.5px; color:var(--muted); background:var(--code-bg);
+    border:1px solid var(--border); border-radius:6px; padding:7px 9px; margin-bottom:8px;}
+  .mobile-hint .star{color:var(--accent); font-weight:600;}
+  @media (max-width:720px){
+    body{padding:12px;}
+    .layout{flex-direction:column;}
+    .main-col{width:100%; min-width:0;}
+    .side-col{width:100% !important; max-width:none; min-width:0; margin-top:12px;}
+    .splitter, .editor-resize{display:none;}
+    .code-wrap{height:180px;}
+    .mobile-hint{display:block;}
+    .export-row{display:none;}
+    button.run{height:42px; padding:0 20px; font-size:14px;}
+    .dialect-select{height:36px;}
+    .db-reopen{display:none !important;}
+  }
   .export-row{display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:8px;}
   .panel-head-row .export-row{margin-top:0;}
   .export-btn{
@@ -243,6 +263,7 @@
             <button class="run" id="runBtn" disabled>실행</button>
           </div>
         </div>
+        <div class="mobile-hint"><span class="star">*</span> 쿼리 작성은 PC에서 더 편해요.</div>
         <div class="code-wrap" id="codeWrap">
           <div id="lineNumbers" class="line-numbers" aria-hidden="true"></div>
           <pre id="highlightLayer" aria-hidden="true"></pre>
@@ -256,7 +277,7 @@
           <h2>SQL 실행 결과</h2>
           <div class="export-row" id="exportRow"></div>
         </div>
-        <div id="resultArea"><div class="loading">쿼리를 실행하면 여기에 결과가 표시됩니다</div></div>
+        <div id="resultArea"></div>
       </div>
     </div>
 
@@ -312,35 +333,11 @@ const SCHEMA = [
   }
 ];
 
-const DEFAULT_QUERY = `-- Q1. 구별 식당 수 (GROUP BY)
-SELECT local, COUNT(*) AS cnt
-FROM restaurants
-GROUP BY local
-ORDER BY cnt DESC
-LIMIT 10;
-
+const DEFAULT_QUERY = `-- 예제를 풀어 보아요.
+-- Q1. 구별 식당 수 (GROUP BY)
 -- Q2. 식당별 평균 메뉴 가격 (JOIN + GROUP BY)
--- SELECT r.name, r.local, AVG(m.price) AS avg_price
--- FROM restaurants r
--- JOIN menu_items m ON r.store_id = m.store_id
--- GROUP BY r.store_id
--- ORDER BY avg_price DESC
--- LIMIT 10;
-
 -- Q3. 메뉴명에 '카페라떼'가 포함된 메뉴를 파는 식당 (JOIN + REGEXP_LIKE)
--- SELECT r.name, r.address, m.menu_name, m.price
--- FROM menu_items m
--- JOIN restaurants r ON m.store_id = r.store_id
--- WHERE REGEXP_LIKE(m.menu_name, '카페라떼')
--- LIMIT 10;
-
 -- Q4. 메뉴가 1개뿐인 식당 (GROUP BY + HAVING)
--- SELECT r.name, COUNT(*) AS menu_count
--- FROM restaurants r
--- JOIN menu_items m ON r.store_id = m.store_id
--- GROUP BY r.store_id
--- HAVING menu_count = 1
--- LIMIT 10;
 `;
 
 function escapeHtml(s){
@@ -376,6 +373,13 @@ function renderSchema(){
       cols.classList.toggle('collapsed', collapsing);
     });
   });
+
+  if (window.matchMedia('(max-width:720px)').matches){
+    root.querySelectorAll('.schema-head').forEach(head => {
+      head.classList.add('collapsed');
+      document.getElementById('cols-' + head.dataset.idx).classList.add('collapsed');
+    });
+  }
 }
 
 function renderError(msg){
@@ -551,7 +555,15 @@ function renderLoading(){
 
 function runQuery(){
   const dialect = document.getElementById('dialectSelect').value;
-  const sql = translateDialect(document.getElementById('editor').value, dialect);
+  const raw = document.getElementById('editor').value;
+  const stripped = raw.replace(/--[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '').trim();
+  if (!stripped){
+    document.getElementById('exportRow').innerHTML = '';
+    document.getElementById('resultArea').innerHTML =
+      '<div class="loading">실행할 쿼리를 입력해 주세요.</div>';
+    return;
+  }
+  const sql = translateDialect(raw, dialect);
   renderLoading();
   setTimeout(() => {
     const t0 = performance.now();
@@ -705,7 +717,6 @@ function init(){
 
   document.getElementById('engineStatus').textContent = '';
   document.getElementById('runBtn').disabled = false;
-  runQuery();
 }
 
 document.getElementById('runBtn').addEventListener('click', runQuery);
