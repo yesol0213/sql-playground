@@ -31,11 +31,14 @@
   h1{font-size:19px; margin:0 0 2px;}
   .sub{color:var(--muted); font-size:13px; margin:0;}
   .footer-copyright{
-    display:flex; align-items:center; justify-content:flex-end; gap:6px;
+    display:flex; align-items:center; justify-content:flex-end; gap:6px; flex-wrap:wrap;
     color:var(--muted); font-size:12px; line-height:1; margin-top:20px;
   }
   .blog-link{display:inline-flex; align-items:center; gap:4px; color:var(--muted); text-decoration:none; font-size:12px; line-height:1;}
   .blog-link:hover{color:var(--accent);}
+  .footer-line2{margin-top:6px;}
+  .src-link{color:var(--muted); text-decoration:none; font-size:12px; line-height:1;}
+  .src-link:hover{color:var(--accent);}
   .blog-link svg{width:13px; height:13px; flex-shrink:0;}
   .loading-state{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 20px; gap:10px;}
   .loading-spinner{width:26px; height:26px; border-radius:50%; background:var(--accent); animation:loading-pulse 1s ease-in-out infinite;}
@@ -45,9 +48,6 @@
   .header-row{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px;}
   .title-group{display:flex; align-items:center; gap:12px;}
   .profile-pic{height:44px; width:44px; object-fit:cover; border-radius:12px; flex-shrink:0;}
-  .source-link-row{text-align:right;}
-  .source-link-row a.source-link{color:var(--muted); font-size:11px; text-decoration:none; border-bottom:1px dotted var(--border);}
-  .source-link-row a.source-link:hover{color:var(--accent);}
 
   .layout{display:flex; align-items:flex-start; gap:0; position:relative;}
   .db-reopen{
@@ -295,6 +295,9 @@
         <div id="schemaRoot"></div>
       </div>
       <div class="footer-copyright">
+        <a class="src-link" href="https://data.seoul.go.kr/dataList/OA-1173/S/1/datasetView.do" target="_blank" rel="noopener">데이터 출처: 서울열린데이터광장</a>
+      </div>
+      <div class="footer-copyright footer-line2">
         <a class="blog-link" href="https://blog.naver.com/sophiea_" target="_blank" rel="noopener">
           <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.5h12M2 8h12M2 12.5h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           블로그
@@ -336,7 +339,8 @@ const SCHEMA = [
 const DEFAULT_QUERY = `-- 예제를 풀어 보아요.
 -- Q1. 구별 식당 수 (GROUP BY)
 -- Q2. 식당별 평균 메뉴 가격 (JOIN + GROUP BY)
--- Q3. 메뉴명에 '카페라떼'가 포함된 메뉴를 파는 식당 (JOIN + REGEXP_LIKE)
+-- Q3. 메뉴명에 '카페라떼'가 포함된 메뉴를 파는 식당
+--     (JOIN + REGEXP_LIKE)
 -- Q4. 메뉴가 1개뿐인 식당 (GROUP BY + HAVING)
 `;
 
