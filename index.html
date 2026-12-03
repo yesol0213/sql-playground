@@ -43,9 +43,20 @@
   @keyframes loading-spin{to{transform:rotate(360deg);}}
   .loading-title{font-weight:700; font-size:15px; color:var(--ink);}
   .loading-sub{font-size:13px; color:var(--muted);}
-  .header-row{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px;}
+  .header-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px;
+    background:var(--panel); border:1px solid var(--border); border-radius:12px;
+    padding:12px 16px; box-shadow:0 1px 3px rgba(0,0,0,0.04);
+  }
   .title-group{display:flex; align-items:center; gap:12px;}
   .profile-pic{height:44px; width:44px; object-fit:cover; border-radius:12px; flex-shrink:0;}
+  /* 헤더 오른쪽 위: 로그인 상태 */
+  .auth-slot{display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); white-space:nowrap;}
+  .auth-link{
+    background:none; border:none; padding:0; font:inherit; cursor:pointer;
+    color:var(--muted); font-weight:600; text-decoration:underline; text-underline-offset:3px;
+  }
+  .auth-link:hover{color:var(--ink);}
 
   .layout{display:flex; align-items:flex-start; gap:0; position:relative;}
   .db-reopen{
@@ -63,7 +74,7 @@
   .splitter::before{content:""; width:2px; height:40px; background:var(--border); border-radius:2px;}
   .splitter:hover::before, .splitter.dragging::before{background:var(--accent); height:100%;}
   .splitter.hidden{display:none;}
-  .side-col{flex:0 0 auto; width:320px; min-width:220px; max-width:560px;}
+  .side-col{flex:0 0 auto; width:360px; min-width:220px; max-width:560px;}
 
   .panel{
     background:var(--panel); border:1px solid var(--border); border-radius:12px;
@@ -230,7 +241,7 @@
   .col-desc{font-size:11.5px; color:var(--muted); text-align:right; white-space:nowrap; flex-shrink:0;}
 
   /* 문제 패널 */
-  .tbl-line{font-size:13.5px; margin:14px 0 6px; display:flex; align-items:center; gap:6px;}
+  .tbl-line{font-size:12.5px; margin:13px 0 6px; display:flex; align-items:center; gap:6px;}
   .problem-sub .badge{margin-left:4px; vertical-align:1px;}
 
   .tbl-schema td:last-child{color:var(--muted);}
@@ -243,10 +254,14 @@
   }
   .problem-tab.solved{background:#e9f6ee; border-color:#bfe3cb; color:var(--green);}
   .problem-tab.active{border-color:var(--accent); color:var(--accent); font-weight:700;}
-  .problem-meta{display:flex; gap:6px; margin:2px 0 8px;}
-  .badge{font-size:11px; padding:2px 8px; border-radius:10px; background:var(--type-badge); color:var(--type-ink); font-weight:600;}
+  .problem-meta{display:flex; align-items:center; justify-content:space-between; gap:6px; margin:2px 0 8px;}
+  .solved-count{font-size:11px; color:var(--muted);}
+  /* 마지막 문제까지 맞혔을 때 */
+  .all-done{background:var(--code-bg); border-radius:8px; padding:10px 12px; margin-top:10px; font-size:12.5px; line-height:1.7;}
+  .all-done button{background:none; border:none; padding:0; font:inherit;}
+  .badge{font-size:10.5px; padding:2px 8px; border-radius:10px; background:var(--type-badge); color:var(--type-ink); font-weight:600;}
   .badge.plain{background:var(--code-bg); color:var(--muted);}
-  .problem-desc{font-size:13.5px; line-height:1.75; margin:0;}
+  .problem-desc{font-size:12.5px; line-height:1.7; margin:0;}
   /* 소제목 규칙: 13px 굵은 검정. 문제 카드와 결과 영역 모두 같은 스타일을 쓴다 */
   .problem-sub, .result-label, .tbl-line b{font-size:13px; font-weight:700; color:var(--ink);}
   .problem-sub{margin:14px 0 6px;}
@@ -254,7 +269,7 @@
   .problem-note{font-size:12px; color:var(--muted); margin:10px 0 0;}
   /* 표 규칙: 모든 표는 회색 상자 안에 넣는다. 데이터 표는 내용 폭, 테이블 구조 표는 상자 폭에 맞춘다 */
   .example-scroll{overflow:auto;}
-  table.example{border-collapse:collapse; font-size:12px; width:auto; background:var(--panel); border-top:1px solid var(--border-table); border-left:1px solid var(--border-table);}
+  table.example{border-collapse:collapse; font-size:11.5px; width:auto; background:var(--panel); border-top:1px solid var(--border-table); border-left:1px solid var(--border-table);}
   table.example.tbl-schema{width:100%;}
   table.example th, table.example td{padding:5px 12px; text-align:left; white-space:nowrap; border-bottom:1px solid var(--border-table); border-right:1px solid var(--border-table);}
   table.example th{background:var(--th-bg); font-weight:400;}
@@ -287,7 +302,8 @@
   .result-label{margin:12px 0 6px;}
   #gradeArea:empty + #resultArea > .result-label:first-child{margin-top:2px;}
   .result-label, .expected-label{display:flex; align-items:baseline;}
-  .result-label span, .expected-label span{font-weight:400; font-size:12px; color:var(--muted); margin-left:auto; padding-left:8px;}
+  .result-label span, .expected-label span{font-weight:400; font-size:11.5px; color:var(--muted); margin-left:auto; padding-left:8px;}
+  .expected-label{font-size:13px;}
   .expected-scroll{overflow-x:auto;}
   .expected-scroll table.result{width:max-content;}
 
@@ -395,15 +411,27 @@
   .h-when{display:block; font-size:11.5px; color:var(--muted); margin-top:1px;}
   .history-empty{font-size:13px; color:var(--muted); line-height:1.7; text-align:center; padding:28px 0;}
   .history-note{font-size:11.5px; color:#a5a5ad; margin:8px 0 0;}
+  /* 제출 기록 표는 테두리 없이 가로줄만 */
+  table.example.history{border:none; background:none;}
+  table.example.history th, table.example.history td{border:none;}
+  table.example.history thead th{background:none; border-bottom:1px solid var(--border); padding-left:0;}
+  table.example.history tbody td{border-bottom:1px solid #f1efec;}
+  table.example.history tbody tr:last-child td{border-bottom:none;}
 
   /* 왼쪽 카드: 오른쪽과 같은 높이의 흰 카드. 내용이 길면 카드 안에서 스크롤하고, 출처·저작권은 내용 맨 아래에 둔다 */
-  .card-footer{border-top:1px solid #e6e6ea; margin-top:18px; padding-top:12px; font-size:12px; line-height:1.9; color:var(--muted);}
+  .card-footer{border-top:1px solid #e6e6ea; margin-top:18px; padding-top:12px; font-size:10px; line-height:1.9; color:var(--muted);}
+  .blog-ico{width:10px; height:10px; vertical-align:-1px; margin-right:2px;}
   .card-footer a{color:var(--muted); text-decoration:none;}
   .card-footer a:hover{color:var(--accent);}
   @media (min-width:721px){
     .side-col{display:flex; flex-direction:column; overflow:visible; padding-right:0;}
     .side-col > .panel{flex:1 1 auto; min-height:0; margin-bottom:0; display:flex; flex-direction:column;}
-    .left-scroll{flex:1 1 auto; min-height:0; overflow-y:auto; margin-right:-6px; padding-right:6px;}
+    .left-scroll{
+      flex:1 1 auto; min-height:0; overflow-y:auto; margin-right:-6px; padding-right:6px;
+      display:flex; flex-direction:column;
+    }
+    .left-scroll > *{flex:0 0 auto;}
+    .left-scroll .card-footer{margin-top:auto;}   /* 출처·저작권은 언제나 맨 아래 */
   }
 
   /* 로그인 유도: 에디터 아래 안내 줄 + 로그인 창 */
@@ -461,7 +489,78 @@
   .modal-error{font-size:12.5px; color:#c92a2a; margin:12px 0 0; line-height:1.5;}
   .history-note button{background:none; border:none; padding:0; font:inherit; color:inherit; text-decoration:underline; cursor:pointer;}
   .modal-fine{font-size:12px; color:#a5a5ad; margin:16px 0 0; line-height:1.6;}
+  .modal-fine a{color:#a5a5ad;}
+  .modal-fine a:hover{color:var(--accent);}
   .modal-preview{font-size:11.5px; color:#b7791f; background:#fdf6e7; border-radius:8px; padding:7px 10px; margin:12px 0 0; line-height:1.5;}
+
+  /* ===== 글자 크기 =====
+     2026-12-04: 화면 전체를 한 단계씩 줄였다.
+     크기는 정수만 쓴다 (13 / 12 / 11 / 10). 반 픽셀을 주면 한글 획이 흐려진다.
+     본문 13 · 설명 문구 12 · 표와 메타 11 · 주의 문구와 저작권 10.
+     위에 흔어져 있던 값을 여기서 한 번에 덮어쓴다. 크기를 다시 손볼 때는 여기만 보면 된다.
+     로그인 창(.modal-*, .login-btn)은 그대로 두었다. 거기서 작아지면 누르기 어렵다. */
+  h1{font-size:18px;}
+  .sub{font-size:12px;}
+  .mobile-hint{font-size:12px;}
+  .panel h2{font-size:13px;}
+
+  /* 왼쪽 카드 */
+  .left-tab{font-size:13px;}
+  .problem-tab{font-size:12px;}
+  .badge{font-size:11px;}
+  .solved-count{font-size:11px;}
+  .problem-desc{font-size:13px; line-height:1.7;}
+  .problem-sub, .result-label, .tbl-line b{font-size:12px;}
+  .problem-cols{font-size:12px;}
+  .problem-note{font-size:11px;}
+  .tbl-line{font-size:12px;}
+  .tbl-schema .c-type{font-size:10px;}
+  .expected-label{font-size:13px;}
+
+  /* 표 */
+  table.example{font-size:11px;}
+  table.result{font-size:12px;}
+  table.result thead th, table.example th{font-size:11px;}
+  table.result .row-num{font-size:11px;}
+  .result-label span, .expected-label span{font-size:11px;}
+
+  /* 쿼리 카드 */
+  .code-wrap .line-numbers{font-size:13px;}
+  .code-wrap pre, .code-wrap textarea{font-size:13px;}
+  .dialect-select{font-size:12px;}
+  button.run, button.submit{font-size:12px;}
+  .hint{font-size:11px;}
+  .ac-label{font-size:12px;}
+  .ac-detail{font-size:11px;}
+
+  /* 실행 결과 */
+  .status{font-size:12px;}
+  .export-btn{font-size:11px;}
+  .pagination-row, .page-btn{font-size:11px;}
+  .meta{font-size:11px;}
+  .empty-title{font-size:15px;}
+  .empty-sub{font-size:12px;}
+  .grade-title{font-size:14px;}
+  .grade-sub{font-size:12px;}
+  .all-done{font-size:12px;}
+
+  /* 제출 기록 */
+  .h-result{font-size:12px;}
+  .h-when{font-size:11px;}
+  .history-empty{font-size:12px;}
+  .gate-bar{font-size:12px;}
+
+  /* 문제 신청 */
+  .guest-sub{font-size:12px;}
+  .guest-form input, .guest-form textarea{font-size:13px;}
+  .guest-note{font-size:10px;}
+  .guest-send{font-size:12px;}
+  .guest-meta, .guest-del{font-size:11px;}
+  .guest-msg{font-size:13px;}
+  .guest-reply{font-size:12px;}
+  .guest-empty{font-size:12px;}
+  /* 입력칸 안의 안내 글씨는 써넣은 글과 확실히 구분되게 연하게 */
+  .guest-form input::placeholder, .guest-form textarea::placeholder{color:#bdb9b1;}
 </style>
 </head>
 <body>
@@ -475,6 +574,7 @@
         <div class="sub">혼자 쓰려고 맨들었지만, <span class="nowrap"><a class="sub-link" id="requestLink" href="#" role="button">문제 신청</a>도 받음 (24시간 내)</span></div>
       </div>
     </div>
+    <div class="auth-slot" id="authSlot"></div>
   </div>
 
   <div class="layout" id="layout">
@@ -497,7 +597,7 @@
               <input id="guestName" maxlength="20" placeholder="닉네임 (비우면 익명)" autocomplete="off">
               <textarea id="guestMessage" maxlength="300" placeholder="예: 메뉴 가격 순위 구하는 문제 넣어 주세요"></textarea>
               <div class="guest-actions">
-                <span class="guest-note">로그인 없이 남길 수 있고, 모두에게 보여요.<br>이름·연락처 같은 개인정보는 적지 마세요.</span>
+                <span class="guest-note">이름·연락처 같은 개인정보는 적지 마세요.</span>
                 <button class="guest-send" id="guestSend" type="submit">신청</button>
               </div>
               <p class="modal-error" id="guestError" hidden></p>
@@ -506,8 +606,9 @@
             <div class="guest-list" id="guestList"></div>
           </div>
           <div class="card-footer">
-            <a href="https://data.seoul.go.kr/dataList/OA-1173/S/1/datasetView.do" target="_blank" rel="noopener">데이터 출처 · 서울 열린데이터광장</a>
-            <div>Copyright © 2026 솦. All rights reserved. · <a href="https://blog.naver.com/sophiea_" target="_blank" rel="noopener">블로그</a></div>
+            <a href="https://data.seoul.go.kr/dataList/OA-23138/S/1/datasetView.do" target="_blank" rel="noopener">데이터 출처 · 서울 열린데이터광장</a>
+            <div><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="terms.html" target="_blank" rel="noopener">이용약관</a></div>
+            <div>Copyright © 2026 솦. All rights reserved. · <a href="https://blog.naver.com/sophiea_" target="_blank" rel="noopener"><svg class="blog-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.6c3.4 0 6.1 2.1 6.1 4.7S11.4 12 8 12c-.5 0-1-.1-1.5-.2l-3.1 1.6.8-2.3C3 10.2 1.9 8.9 1.9 7.3 1.9 4.7 4.6 2.6 8 2.6z" fill="currentColor"/></svg>블로그</a></div>
           </div>
         </div>
       </div>
@@ -567,7 +668,7 @@
     <button class="login-btn google-btn" data-provider="google"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>Google로 계속하기</button>
     <button class="login-btn kakao-btn" data-provider="kakao"><svg xmlns="http://www.w3.org/2000/svg" viewBox="13 14 22 21" aria-hidden="true"><path d="M24.0014 14C17.9241 14 13 18.0219 13 22.9825C13 26.1711 15.0368 28.9728 18.1057 30.5656L17.0681 34.5677C17.0295 34.6871 17.0598 34.8151 17.1424 34.9033C17.2029 34.9659 17.2855 35 17.3653 35C17.4341 35 17.5029 34.9772 17.5607 34.9289L22.0196 31.8171C22.661 31.911 23.3215 31.9622 23.9986 31.9622C30.0732 31.9622 35 27.9403 35 22.9797C35 18.0191 30.0759 14 24.0014 14Z" fill="#191919"/></svg>카카오 로그인</button>
     <p class="modal-error" id="loginError" hidden></p>
-    <p class="modal-fine">계속하면 이용약관과 개인정보처리방침에 동의하게 됩니다.</p>
+    <p class="modal-fine">계속하면 <a href="terms.html" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의하게 됩니다.</p>
     <p class="modal-preview" id="loginPreviewNote">시안: 실제 로그인은 아직 연결되지 않았어요. 누르면 잠금만 풀립니다.</p>
   </div>
 </div>
@@ -580,12 +681,13 @@
 const SCHEMA = [
   {
     table: "restaurants",
-    desc: "식당 2,155개",
+    desc: "업소 2,155개",
     columns: [
-      { name: "store_id", type: "string", desc: "식당 ID" },
+      { name: "store_id", type: "string", desc: "업소 ID" },
       { name: "local", type: "string", desc: "소속 구" },
-      { name: "category", type: "string", desc: "업종" },
-      { name: "name", type: "string", desc: "식당/업소명" },
+      { name: "category", type: "string", desc: "음식점/생활서비스" },
+      { name: "sub_category", type: "string", desc: "세부 업종" },
+      { name: "name", type: "string", desc: "업소명" },
       { name: "address", type: "string", desc: "주소" },
     ]
   },
@@ -594,7 +696,7 @@ const SCHEMA = [
     desc: "메뉴 4,175건",
     columns: [
       { name: "menu_id", type: "integer", desc: "메뉴 ID" },
-      { name: "store_id", type: "string", desc: "식당 ID" },
+      { name: "store_id", type: "string", desc: "업소 ID" },
       { name: "menu_name", type: "string", desc: "메뉴명" },
       { name: "price", type: "integer", desc: "가격 (원)" },
     ]
@@ -610,31 +712,38 @@ const DEFAULT_QUERY = `-- 단축키: 실행 (Ctrl+Enter) · 주석 (Ctrl+/)
 const PROBLEMS = [
   {
     db: 'chakhan-garyeok', id: 'q1', level: '쉬움',
-    desc: '`restaurants` 테이블에서 구(`local`)별 식당 수를 구해 주세요.',
+    desc: '`restaurants` 테이블에서 구(`local`)별 업소 수를 구해 주세요.',
     tables: ['restaurants'],
     ordered: false,
     answer: "SELECT local, COUNT(*) AS cnt FROM restaurants GROUP BY local"
   },
   {
     db: 'chakhan-garyeok', id: 'q2', level: '보통',
-    desc: '식당별로 메뉴의 평균 가격을 구해 주세요. 메뉴가 등록된 식당만 나오면 됩니다.',
+    desc: '음식점의 메뉴 평균 가격을 구해 주세요. 업소 ID, 업소명, 평균 가격(소수 둘째 자리까지)을 출력하고, 평균 가격이 낮은 순으로 정렬합니다. 가격이 같으면 업소 ID 순입니다.',
     tables: ['restaurants', 'menu_items'],
-    ordered: false,
-    answer: "SELECT r.store_id, r.name, AVG(m.price) AS avg_price FROM restaurants r JOIN menu_items m ON r.store_id = m.store_id GROUP BY r.store_id, r.name"
+    ordered: true,
+    answer: "SELECT r.store_id, r.name, ROUND(AVG(mi.price), 2) AS avg_price FROM restaurants AS r INNER JOIN menu_items AS mi ON r.store_id = mi.store_id WHERE r.category = '음식점' GROUP BY r.store_id, r.name ORDER BY avg_price ASC, r.store_id ASC"
   },
   {
     db: 'chakhan-garyeok', id: 'q3', level: '보통',
-    desc: "메뉴명(`menu_name`)에 '카페라떼'가 포함된 메뉴와, 그 메뉴를 파는 식당을 조회해 주세요.",
+    desc: "메뉴명(`menu_name`)에 '카페라떼'가 포함된 메뉴를 찾아 주세요. 업소명, 메뉴명, 가격을 출력하고, 가격이 낮은 순으로 정렬합니다. 가격이 같으면 업소명 순입니다.",
     tables: ['restaurants', 'menu_items'],
-    ordered: false,
-    answer: "SELECT r.name, m.menu_name, m.price FROM menu_items m JOIN restaurants r ON m.store_id = r.store_id WHERE m.menu_name LIKE '%카페라떼%'"
+    ordered: true,
+    answer: "SELECT r.name, mi.menu_name, mi.price FROM restaurants AS r INNER JOIN menu_items AS mi ON r.store_id = mi.store_id WHERE mi.menu_name LIKE '%카페라떼%' ORDER BY mi.price ASC, r.name ASC"
   },
   {
     db: 'chakhan-garyeok', id: 'q4', level: '보통',
-    desc: '등록된 메뉴가 1개뿐인 식당을 찾아 주세요.',
+    desc: '등록된 메뉴가 1개뿐인 업소를 찾아 주세요. 업소 ID와 업소명을 출력하고, 업소 ID 순으로 정렬합니다.',
     tables: ['restaurants', 'menu_items'],
-    ordered: false,
-    answer: "SELECT r.store_id, r.name FROM restaurants r JOIN menu_items m ON r.store_id = m.store_id GROUP BY r.store_id, r.name HAVING COUNT(*) = 1"
+    ordered: true,
+    answer: "SELECT r.store_id, r.name FROM restaurants AS r INNER JOIN menu_items AS mi ON r.store_id = mi.store_id GROUP BY r.store_id, r.name HAVING COUNT(*) = 1 ORDER BY r.store_id ASC"
+  },
+  {
+    db: 'chakhan-garyeok', id: 'q5', level: '보통',
+    desc: '업종(`sub_category`)별로 업소 수와 메뉴 평균 가격을 구해 주세요. 평균 가격(소수 둘째 자리까지)이 높은 순으로 정렬합니다.',
+    tables: ['restaurants', 'menu_items'],
+    ordered: true,
+    answer: "SELECT r.sub_category, COUNT(DISTINCT r.store_id) AS stores, ROUND(AVG(mi.price), 2) AS avg_price FROM restaurants AS r INNER JOIN menu_items AS mi ON r.store_id = mi.store_id GROUP BY r.sub_category ORDER BY avg_price DESC"
   }
 ];
 
@@ -700,7 +809,7 @@ function renderProblem(){
   try { example = expectedHtml(execSql(p.answer), true); } catch (e) {}
 
   document.getElementById('problemBody').innerHTML = `
-    <div class="problem-meta"><span class="badge ${LEVEL_CLASS[p.level] || ''}">${escapeHtml(p.level)}</span></div>
+    <div class="problem-meta"><span class="badge ${LEVEL_CLASS[p.level] || ''}">${escapeHtml(p.level)}</span><span class="solved-count">${PROBLEMS.filter(q => solved.has(q.id)).length} / ${PROBLEMS.length} 풀었어요</span></div>
     <p class="problem-desc">Q${currentProblem + 1}. ${inlineCode(p.desc)}</p>
     ${tables}
     ${example}`;
@@ -727,7 +836,18 @@ let loggedIn = !LOGIN_GATE.authReady && sessionGet('sql-playground-login', '') =
 function runsLeft(){ return Math.max(0, LOGIN_GATE.freeRuns - runCount); }
 function gateLocked(){ return LOGIN_GATE.enabled && !loggedIn && runsLeft() === 0; }
 
+// 헤더 오른쪽 위의 로그인 상태. 로그인 전엔 "로그인", 뒤엔 이메일과 로그아웃.
+// 따로 회원가입은 없다. 구글로 처음 로그인할 때 계정이 만들어진다.
+function renderAuth(){
+  const el = document.getElementById('authSlot');
+  if (!el) return;
+  el.innerHTML = loggedIn
+    ? '<button class="auth-link" id="logoutLink">로그아웃</button>'
+    : '<button class="auth-link" id="loginLink">로그인</button>';
+}
+
 function renderGateBar(){
+  renderAuth();
   const bar = document.getElementById('gateBar');
   if (!LOGIN_GATE.enabled || loggedIn || runCount === 0){ bar.hidden = true; return; }
   bar.hidden = false;
@@ -832,19 +952,73 @@ async function sha256Hex(text){
 }
 function isMine(g){ return !!myRequests[g.id] || (!!user && g.user_id === user.id); }
 
-function renderGuest(){
-  const list = document.getElementById('guestList');
-  if (guestEntries.length === 0){ list.innerHTML = '<p class="guest-empty">아직 신청이 없어요.<br>풀어 보고 싶은 문제를 남겨 보세요.</p>'; return; }
-  list.innerHTML = guestEntries.map(g => `<div class="guest-item">
+/* 신청 글 쪽 나눈: 스크롤이 생기지 않을 만큼만 한 쪽에 담는다.
+   글 길이가 제각각이라 개수가 아니라 높이로 끊는다.
+   좋은 화면이 아니거나 재질 수 없을 때만 10개씩. */
+const GUEST_FALLBACK_SIZE = 10;
+let guestPage = 1;
+let guestStarts = [0];
+
+function guestItemHtml(g){
+  return `<div class="guest-item">
       <div class="guest-meta"><b>${escapeHtml(g.name)}</b> · ${formatWhen(g.created_at)}${isMine(g) ? `<button class="guest-del" data-id="${g.id}">삭제</button>` : ''}</div>
       <div class="guest-msg">${escapeHtml(g.message)}</div>
       ${g.reply ? `<div class="guest-reply"><b>솦</b> ${escapeHtml(g.reply)}</div>` : ''}
-    </div>`).join('');
+    </div>`;
+}
+
+// 각 쪽이 몇 번째 글부터 시작하는지 미리 재 둔다
+function measureGuestPages(){
+  const list = document.getElementById('guestList');
+  const scroller = document.querySelector('.left-scroll');
+  guestStarts = [0];
+  if (!list || guestEntries.length === 0) return;
+  const roomy = window.matchMedia('(min-width:721px)').matches && scroller && list.offsetParent !== null;
+  if (!roomy){
+    for (let i = GUEST_FALLBACK_SIZE; i < guestEntries.length; i += GUEST_FALLBACK_SIZE) guestStarts.push(i);
+    return;
+  }
+  list.innerHTML = guestEntries.map(guestItemHtml).join('');
+  const heights = Array.from(list.children, el => el.offsetHeight);
+  const footer = scroller.querySelector('.card-footer');
+  const top = list.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  const avail = Math.max(140, scroller.clientHeight - top - (footer ? footer.offsetHeight : 0) - 40);   // 40 = 쪽 번호 줄
+  let used = 0;
+  for (let i = 0; i < heights.length; i++){
+    if (used > 0 && used + heights[i] > avail){ guestStarts.push(i); used = 0; }
+    used += heights[i];
+  }
+}
+
+function gotoGuestPage(p){ guestPage = p; renderGuest(true); }
+
+// keepPages가 true면 쪽 경계를 다시 재지 않는다 (쪽만 옮길 때)
+function renderGuest(keepPages){
+  const list = document.getElementById('guestList');
+  if (guestEntries.length === 0){ guestStarts = [0]; list.innerHTML = ''; return; }
+  if (!keepPages) measureGuestPages();
+  const totalPages = guestStarts.length;
+  guestPage = Math.min(Math.max(1, guestPage), totalPages);
+  const start = guestStarts[guestPage - 1];
+  const end = guestPage < totalPages ? guestStarts[guestPage] : guestEntries.length;
+  let html = guestEntries.slice(start, end).map(guestItemHtml).join('');
+
+  if (totalPages > 1){
+    html += '<div class="pagination-row"><div class="pagination-pages">';
+    html += `<button class="page-btn" ${guestPage === 1 ? 'disabled' : ''} onclick="gotoGuestPage(${guestPage - 1})">‹</button>`;
+    for (let p = 1; p <= totalPages; p++){
+      html += `<button class="page-btn${p === guestPage ? ' active' : ''}" onclick="gotoGuestPage(${p})">${p}</button>`;
+    }
+    html += `<button class="page-btn" ${guestPage === totalPages ? 'disabled' : ''} onclick="gotoGuestPage(${guestPage + 1})">›</button>`;
+    html += '</div></div>';
+  }
+  list.innerHTML = html;
 }
 async function openGuest(){
   document.getElementById('guestPreviewNote').hidden = !!sb;
   document.getElementById('guestError').hidden = true;
   track('request_open');
+  guestPage = 1;
   if (!sb){ if (guestEntries.length === 0) guestEntries = GUEST_SAMPLE.slice(); renderGuest(); return; }
   const { data, error } = await sb.from('requests').select('id, user_id, name, message, reply, created_at')
     .order('created_at', { ascending: false }).limit(100);
@@ -938,7 +1112,7 @@ async function loadAccountHistory(){
 }
 let submissions = loadHistory();
 
-// 풀이 시간: 문제를 연 순간부터 제출할 때까지 걸린 시간(초). 문제를 바꾸면 다시 0부터 센다.
+// 풀이 시간: 이번 시도에 걸린 시간(초). 문제를 바꾸거나 제출하면 다시 0부터 센다.
 let problemStartedAt = Date.now();
 function formatDuration(sec){
   if (typeof sec !== 'number' || isNaN(sec)) return '–';
@@ -949,6 +1123,7 @@ function formatDuration(sec){
 // result: 'correct' | 'wrong' | 'error'
 function addSubmission(result, dialect, sql){
   const sec = (Date.now() - problemStartedAt) / 1000;
+  problemStartedAt = Date.now();   // 다음 시도는 다시 0부터 센다
   submissions.push({ problem: PROBLEMS[currentProblem].id, result: result, at: new Date().toISOString(), dialect: dialect, sec: sec, sql: sql });
   saveHistory(submissions, submissions[submissions.length - 1]);
   renderHistory();
@@ -962,27 +1137,25 @@ function formatWhen(iso){
   if (diffMin < 1) return '방금 전';
   if (diffMin < 60) return diffMin + '분 전';
   if (diffMin < 60 * 24) return Math.floor(diffMin / 60) + '시간 전';
-  return d.toLocaleDateString('ko-KR', { year: 'numeric', month: 'short', day: 'numeric' });
+  const p2 = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
 }
 
 function renderHistory(){
   const body = document.getElementById('historyBody');
   const mine = submissions.map((x, i) => ({ x: x, i: i })).filter(o => o.x.problem === PROBLEMS[currentProblem].id);
-  const note = user
-    ? `<p class="history-note">${escapeHtml(user.email || '내 계정')}에 저장돼요. · <button id="logoutBtn">로그아웃</button></p>`
-    : '<p class="history-note">이 브라우저에만 저장돼요.</p>';
   if (mine.length === 0){
-    body.innerHTML = '<p class="history-empty">아직 제출 기록이 없어요.<br>쿼리를 작성하고 제출을 눌러 보세요.</p>' + (user ? note : '');
+    body.innerHTML = '<p class="history-empty">아직 제출 기록이 없어요.<br>쿼리를 작성하고 제출을 눌러 보세요.</p>';
     return;
   }
-  body.innerHTML = '<table class="example history"><thead><tr><th></th><th>상태</th><th>방언</th><th>풀이 시간</th></tr></thead><tbody>' +
+  body.innerHTML = '<table class="example history"><thead><tr><th></th><th>상태</th><th>DB</th><th>풀이 시간</th></tr></thead><tbody>' +
     mine.map((o, n) => `<tr data-i="${o.i}" title="눌러서 이 쿼리를 다시 불러오기">
       <td class="h-num">${n + 1}</td>
       <td><span class="h-result ${o.x.result}">${RESULT_LABEL[o.x.result] || o.x.result}</span><span class="h-when">${formatWhen(o.x.at)}</span></td>
       <td>${escapeHtml(DIALECT_LABEL[o.x.dialect] || o.x.dialect)}</td>
       <td>${formatDuration(o.x.sec)}</td>
     </tr>`).reverse().join('') +
-    '</tbody></table>' + note;
+    '</tbody></table>';
 }
 
 function setLeftView(view){
@@ -1055,6 +1228,14 @@ function renderExpected(rows){
 }
 
 // 채점 결과 배너: 토끼 + 제목 + 설명. 정답이면 풀이 시간, 오답이면 이유를 적는다.
+// 마지막 한 문제까지 맞혔을 때만 보여주는 줄. 다음 문제는 신청에서 받는다.
+function allDoneHtml(grade){
+  if (!grade.ok) return '';
+  const here = PROBLEMS[currentProblem].id;
+  if (!PROBLEMS.every(p => p.id === here || solved.has(p.id))) return '';
+  return `<div class="all-done">문제 ${PROBLEMS.length}개를 다 풀었어요. 더 풀고 싶은 게 있으면 <button class="sub-link" id="doneRequestLink">문제 신청</button>에 남겨 주세요. 24시간 내에 넣어 드려요.</div>`;
+}
+
 function renderGrade(grade, solveSec){
   const title = grade.ok ? '정답이에요!' : '아쉬워요, 오답이에요';
   const sub = grade.ok ? `풀이 시간 ${formatDuration(solveSec)} · 선글라스 낄 자격 충분해요.` : grade.reason;
@@ -1066,7 +1247,7 @@ function renderGrade(grade, solveSec){
         <div class="grade-title">${escapeHtml(title)}</div>
         <div class="grade-sub">${escapeHtml(sub)}</div>
       </div>
-    </div>`;
+    </div>` + allDoneHtml(grade);
   renderExpected(grade.ok ? null : grade.expected);
 }
 
@@ -1144,7 +1325,7 @@ function renderResult(rows, elapsedMs){
   if (!rows || !Array.isArray(rows) || rows.length === 0){
     lastResultRows = null; lastResultCols = null;
     document.getElementById('exportRow').innerHTML = '';
-    area.innerHTML = emptyStateHtml('쿼리 결과 없음', `선글라스 벗고 찾아봐도 없어요. (${elapsedMs.toFixed(1)}ms)`);
+    area.innerHTML = emptyStateHtml('쿼리 결과 없음', '선글라스 고쳐 쓰고 봐도 없어요.');
     return;
   }
   lastResultCols = Object.keys(rows[0]);
@@ -1268,6 +1449,78 @@ function renderLoading(){
 }
 
 // grade가 true면(제출) 실행한 뒤 지금 문제의 정답과 비교해 채점한다
+/* ===== 규칙 검사 =====
+   alasql은 느슬해서, 진짜 MySQL이라면 오류가 날 쿼리도 그냥 통과시키는 경우가 있다.
+   여기서도 똑같이 오류로 막는다. 연습장에서 되던 게 실무에서 안 되면 곤란하니까. */
+const AGG_RE = /\b(COUNT|SUM|AVG|MIN|MAX|GROUP_CONCAT)\s*\(/i;
+
+// 주석과 문자열을 지운다. 그 안의 글자를 컴럼 이름으로 오해하지 않도록.
+function stripSql(sql){
+  return sql.replace(/--[^\n]*/g, ' ')
+            .replace(/\/\*[\s\S]*?\*\//g, ' ')
+            .replace(/'(?:[^']|'')*'/g, " '' ")
+            .replace(/"(?:[^"]|"")*"/g, ' "" ');
+}
+
+// 괄호 밖의 쉼표로만 끈는다
+function splitTop(s){
+  const out = []; let depth = 0, cur = '';
+  for (const ch of s){
+    if (ch === '(') depth++;
+    else if (ch === ')') depth--;
+    if (ch === ',' && depth === 0){ out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur);
+  return out.map(x => x.trim()).filter(Boolean);
+}
+
+// 두 테이블에 다 있는 이름을 테이블 없이 썼을 때 (MySQL: ambiguous 오류)
+function ambiguousCols(bare){
+  const used = SCHEMA.filter(t => new RegExp('\\b' + t.table + '\\b', 'i').test(bare));
+  if (used.length < 2) return [];
+  const seen = {};
+  used.forEach(t => t.columns.forEach(c => { seen[c.name] = (seen[c.name] || 0) + 1; }));
+  const body = bare.replace(/\bAS\s+\w+/gi, ' ');
+  return Object.keys(seen).filter(n => seen[n] > 1 &&
+    new RegExp('(^|[^\\w.])' + n + '\\b', 'i').test(body));
+}
+
+// GROUP BY에 없고 집계도 아닌 컴럼을 SELECT에 썼을 때 (MySQL: ONLY_FULL_GROUP_BY)
+function ungroupedCols(bare){
+  const g = bare.match(/\bGROUP\s+BY\b([\s\S]*?)(\bHAVING\b|\bORDER\s+BY\b|\bLIMIT\b|$)/i);
+  if (!g) return [];
+  const keys = splitTop(g[1]).map(s => s.toLowerCase());
+  const sel = bare.match(/\bSELECT\b([\s\S]*?)\bFROM\b/i);
+  if (!sel) return [];
+  const bad = [];
+  splitTop(sel[1]).forEach(item => {
+    const expr = item.replace(/\s+AS\s+\w+\s*$/i, '').trim();
+    if (!expr || expr === '*' || AGG_RE.test(expr)) return;
+    const e = expr.toLowerCase(), tail = e.split('.').pop();
+    if (!keys.some(k => k === e || k.split('.').pop() === tail)) bad.push(expr);
+  });
+  return bad;
+}
+
+// "3번째 줄 — " 처럼 앞에 붙일 말. 에디터 줄 번호와 같게 1부터 센다.
+function lineTag(sql, name){
+  const re = new RegExp('(^|[^\\w.])' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+  const lines = sql.split('\n');
+  for (let i = 0; i < lines.length; i++){
+    if (re.test(stripSql(lines[i]))) return (i + 1) + '번째 줄 — ';
+  }
+  return '';
+}
+
+function enforceRules(sql){
+  const bare = stripSql(sql);
+  const msgs = [];
+  ambiguousCols(bare).forEach(n => msgs.push(lineTag(sql, n) + `모호한 컴럼 (ambiguous column): ${n}`));
+  ungroupedCols(bare).forEach(n => msgs.push(lineTag(sql, n) + `GROUP BY에 없는 컴럼 (only_full_group_by): ${n}`));
+  if (msgs.length) throw new Error(msgs.join('\n'));
+}
+
 function runQuery(grade){
   setFolded('resultPanel', false);   // 결과가 접혀 있으면 펼쳐서 보여준다
   document.getElementById('gradeArea').innerHTML = '';
@@ -1289,6 +1542,7 @@ function runQuery(grade){
   setTimeout(() => {
     const t0 = performance.now();
     try {
+      enforceRules(raw);   // 진짜 DB라면 오류인 쿼리는 여기서 멈춘다
       const result = execSql(sql);
       const t1 = performance.now();
       renderResult(result, t1 - t0);
@@ -1567,7 +1821,16 @@ function init(){
     catch(e){ return false; }
   };
 
-  alasql.tables.restaurants = { data: toObjects(dataset.restaurants) };
+  // 업종(sub_category)을 음식점 / 생활서비스 두 갈래의 상위 카테고리(category)로 묶는다.
+  const FOOD_SUBS = ['한식', '중식', '일식', '양식', '베이커리', '기타요식업'];
+  alasql.tables.restaurants = { data: toObjects(dataset.restaurants).map(r => ({
+    store_id: r.store_id,
+    local: r.local,
+    category: FOOD_SUBS.includes(r.category) ? '음식점' : '생활서비스',
+    sub_category: r.category,
+    name: r.name,
+    address: r.address
+  })) };
   alasql.tables.menu_items = { data: toObjects(dataset.menu_items) };
 
   buildAcItems();
@@ -1589,7 +1852,6 @@ document.getElementById('leftTabs').addEventListener('click', (e) => {
   if (tab) setLeftView(tab.dataset.view);
 });
 document.getElementById('historyBody').addEventListener('click', (e) => {
-  if (e.target.id === 'logoutBtn'){ logout(); return; }
   const row = e.target.closest('tr[data-i]');
   if (!row) return;
   const item = submissions[Number(row.dataset.i)];
@@ -1600,6 +1862,26 @@ document.getElementById('historyBody').addEventListener('click', (e) => {
 });
 
 document.getElementById('gateBar').addEventListener('click', (e) => { if (e.target.closest('.gate-link')) openLogin(); });
+document.getElementById('gradeArea').addEventListener('click', (e) => {
+  if (e.target.id !== 'doneRequestLink') return;
+  setLeftView('request');
+  document.getElementById('sideCol').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+document.getElementById('authSlot').addEventListener('click', (e) => {
+  if (e.target.id === 'loginLink') openLogin();
+  if (e.target.id === 'logoutLink') logout();
+});
+
+// 창 크기가 바띀 만큼 한 쪽에 들어가는 양도 달라진다
+let guestResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(guestResizeTimer);
+  guestResizeTimer = setTimeout(() => {
+    if (document.getElementById('requestBody').hidden || guestEntries.length === 0) return;
+    guestPage = 1;
+    renderGuest();
+  }, 200);
+});
 document.getElementById('loginClose').addEventListener('click', closeLogin);
 document.getElementById('loginModal').addEventListener('click', (e) => { if (e.target.id === 'loginModal') closeLogin(); });
 document.querySelectorAll('.login-btn').forEach(b => b.addEventListener('click', () => onLogin(b.dataset.provider)));
@@ -1629,13 +1911,30 @@ document.querySelectorAll('h2.fold').forEach(h => {
 
 document.getElementById('runBtn').addEventListener('click', () => runQuery(false));
 document.getElementById('submitBtn').addEventListener('click', () => runQuery(true));
+// 문제마다 쓰던 쿼리를 따로 기억한다. 문제를 바꾸면 빈 창으로 시작하고, 돌아오면 쓰던 게 그대로 있다.
+const problemDrafts = {};
+
 document.getElementById('problemTabs').addEventListener('click', (e) => {
   const tab = e.target.closest('.problem-tab');
   if (!tab) return;
-  currentProblem = Number(tab.dataset.i);
+  const next = Number(tab.dataset.i);
+  if (next === currentProblem) return;
+
+  const ed = document.getElementById('editor');
+  problemDrafts[PROBLEMS[currentProblem].id] = ed.value;
+  currentProblem = next;
   track('select_problem', { problem: problemLabel() });
+
+  // 앞 문제의 결과가 남아 있으면 헷갈리니 같이 치운다
   document.getElementById('gradeArea').innerHTML = '';
   document.getElementById('expectedArea').innerHTML = '';
+  document.getElementById('resultArea').innerHTML = '';
+  document.getElementById('resultArea').dataset.state = '';
+  document.getElementById('exportRow').innerHTML = '';
+
+  ed.value = problemDrafts[PROBLEMS[currentProblem].id] || DEFAULT_QUERY;
+  renderHighlight();
+
   problemStartedAt = Date.now();
   renderProblem();
   renderHistory();
