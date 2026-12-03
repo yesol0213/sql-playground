@@ -321,7 +321,7 @@
   :root{ --bg:#f0f0f0; --code-bg:#f7f7f8; --border-table:#e3e3e6; --th-bg:transparent; --chip:#eeeef0; --line:#d4d4da; }
   .panel{border:none; box-shadow:none; border-radius:10px;}
   code.inline{border:none; background:var(--chip); padding:2px 6px; font-size:0.92em;}
-  .problem-desc{font-size:14.5px; line-height:1.8;}
+  .problem-desc{font-size:13.5px; line-height:1.75;}
   .badge{background:var(--chip); color:var(--muted);}
   .badge.easy{color:#2f9e58;} .badge.mid{color:#b7791f;} .badge.hard{color:var(--red);}
   .problem-tab{border-color:transparent; background:#f2f2f4;}
@@ -441,18 +441,23 @@
   .guest-form input:focus, .guest-form textarea:focus{outline:none; border-color:var(--ink);}
   .guest-actions{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px;}
   .guest-note{font-size:11.5px; color:#a5a5ad; line-height:1.5;}
-  .guest-send{flex-shrink:0; height:36px; padding:0 16px; border:none; border-radius:8px; background:var(--ink); color:#fff; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer;}
+  .guest-send{flex-shrink:0; height:36px; padding:0 16px; border:none; border-radius:8px; background:#f2f2f4; color:var(--ink); font:inherit; font-size:13px; font-weight:600; cursor:pointer;}
+  .guest-send:hover{background:#e6e6ea;}   /* "실행" 버튼과 같은 색 */
   .guest-send:disabled{background:var(--border); color:var(--muted); cursor:default;}
   .guest-list{margin-top:16px; border-top:1px solid var(--border);}
   .guest-item{padding:12px 0; border-bottom:1px solid var(--border);}
   .guest-item:last-child{border-bottom:none;}
   .guest-meta{font-size:12px; color:var(--muted);}
   .guest-meta b{color:var(--ink); font-weight:600;}
+  .guest-del{float:right; background:none; border:none; padding:0; font:inherit; font-size:12px; color:var(--muted); text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+  .guest-del:hover{color:var(--ink);}
   .guest-msg{font-size:14px; line-height:1.6; margin-top:3px; white-space:pre-wrap; overflow-wrap:anywhere;}
   .guest-reply{font-size:13px; line-height:1.6; margin-top:8px; padding:8px 10px; border-radius:8px; background:var(--code-bg); white-space:pre-wrap; overflow-wrap:anywhere;}
   .guest-reply b{font-weight:600;}
-  .left-tabs{flex-wrap:nowrap;}
-  .guest-empty{font-size:13px; color:var(--muted); padding:20px 0; text-align:center;}
+  /* 탭이 세 개라 좁은 카드에서는 Q1–Q4가 들어갈 자리가 없다. 자리가 없으면 Q 버튼을 다음 줄로 내린다 */
+  .problem-panel .panel-head-row{flex-wrap:wrap; gap:10px 12px;}
+  .left-tabs{flex-wrap:nowrap; flex-shrink:0;}
+  .guest-empty{font-size:13px; color:var(--muted); line-height:1.7; text-align:center; padding:28px 0;}   /* 비었을 때의 안내: .history-empty와 같다 */
   .modal-error{font-size:12.5px; color:#c92a2a; margin:12px 0 0; line-height:1.5;}
   .history-note button{background:none; border:none; padding:0; font:inherit; color:inherit; text-decoration:underline; cursor:pointer;}
   .modal-fine{font-size:12px; color:#a5a5ad; margin:16px 0 0; line-height:1.6;}
@@ -487,10 +492,10 @@
           <div id="problemBody"></div>
           <div id="historyBody" hidden></div>
           <div id="requestBody" hidden>
-            <p class="guest-sub">풀어 보고 싶은 문제를 남겨 주세요. 24시간 내 넣어드림.</p>
-            <form class="guest-form" id="guestForm">
+            <p class="guest-sub">풀어 보고 싶은 문제를 남겨 주세요.<br>24시간 내 넣어드립니다.</p>
+            <form class="guest-form" id="guestForm" novalidate>
               <input id="guestName" maxlength="20" placeholder="닉네임 (비우면 익명)" autocomplete="off">
-              <textarea id="guestMessage" maxlength="300" placeholder="예: 메뉴 가격 순위 구하는 문제 넣어 주세요" required></textarea>
+              <textarea id="guestMessage" maxlength="300" placeholder="예: 메뉴 가격 순위 구하는 문제 넣어 주세요"></textarea>
               <div class="guest-actions">
                 <span class="guest-note">로그인 없이 남길 수 있고, 모두에게 보여요.<br>이름·연락처 같은 개인정보는 적지 마세요.</span>
                 <button class="guest-send" id="guestSend" type="submit">신청</button>
@@ -788,6 +793,7 @@ async function onAuthChange(nextUser){
   renderGateBar();
   submissions = user ? await loadAccountHistory() : loadHistory();
   renderHistory();
+  if (guestEntries.length) renderGuest();
 }
 // 로그인하고 돌아왔을 때, 맡겨 둔 쿼리를 되돌린다
 function restoreDraft(){
@@ -803,18 +809,34 @@ function restoreDraft(){
 
 /* ===== 문제 신청 =====
    왼쪽 카드의 세 번째 탭. 로그인 없이 누구나 남기고 누구나 본다 (Supabase requests 테이블).
-   글 숨기기와 답글은 Supabase Table Editor에서 한다: hidden을 true로 바꾸면 안 보이고, reply에 적으면 답글로 보인다.
+   지울 수 있는 사람: 글쓴이와 솦(예솔).
+   - 글쓴이: 글을 남길 때 무작위 열쇠를 만들어 이 브라우저에 넣어 두고, DB에는 그 열쇠의 지문(SHA-256)만 저장한다.
+     삭제할 때 열쇠를 보내면 DB 함수(delete_request)가 지문이 맞는 글만 지운다. 로그인한 사람은 다른 기기에서도 자기 글을 지울 수 있다.
+   - 솦: Supabase Table Editor에서 지우거나 hidden을 true로 바꾼다. reply에 적으면 답글로 보인다.
    실제 사이트가 아닌 곳(시안)에서는 예시 글을 보여주고 저장하지 않는다. */
 const GUEST_SAMPLE = [
-  { name: '쿼리초보', message: '메뉴 가격 순위 구하는 윈도우 함수 문제 넣어 주세요!', reply: '넣었어요. Q5로 올라갔습니다.', created_at: new Date(Date.now() - 3 * 3600e3).toISOString() },
-  { name: '익명', message: '서브쿼리 연습 문제도 있으면 좋겠어요.', reply: null, created_at: new Date(Date.now() - 26 * 3600e3).toISOString() }
+  { id: -1, name: '쿼리초보', message: '메뉴 가격 순위 구하는 윈도우 함수 문제 넣어 주세요!', reply: '넣었어요. Q5로 올라갔습니다.', created_at: new Date(Date.now() - 3 * 3600e3).toISOString() },
+  { id: -2, name: '익명', message: '서브쿼리 연습 문제도 있으면 좋겠어요.', reply: null, created_at: new Date(Date.now() - 26 * 3600e3).toISOString() }
 ];
 let guestEntries = [];
+
+// 내가 쓴 글의 열쇠 { 글 id: 열쇠 }. 이 브라우저에만 있다
+const MY_REQUESTS_KEY = 'sql-playground-my-requests';
+function loadMyRequests(){ try { return JSON.parse(localStorage.getItem(MY_REQUESTS_KEY) || '{}'); } catch (e) { return {}; } }
+function saveMyRequests(map){ try { localStorage.setItem(MY_REQUESTS_KEY, JSON.stringify(map)); } catch (e) {} }
+let myRequests = loadMyRequests();
+function newToken(){ const a = new Uint8Array(16); crypto.getRandomValues(a); return Array.from(a, x => x.toString(16).padStart(2, '0')).join(''); }
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf), x => x.toString(16).padStart(2, '0')).join('');
+}
+function isMine(g){ return !!myRequests[g.id] || (!!user && g.user_id === user.id); }
+
 function renderGuest(){
   const list = document.getElementById('guestList');
-  if (guestEntries.length === 0){ list.innerHTML = '<p class="guest-empty">아직 신청이 없어요. 첫 신청을 남겨 보세요.</p>'; return; }
+  if (guestEntries.length === 0){ list.innerHTML = '<p class="guest-empty">아직 신청이 없어요.<br>풀어 보고 싶은 문제를 남겨 보세요.</p>'; return; }
   list.innerHTML = guestEntries.map(g => `<div class="guest-item">
-      <div class="guest-meta"><b>${escapeHtml(g.name)}</b> · ${formatWhen(g.created_at)}</div>
+      <div class="guest-meta"><b>${escapeHtml(g.name)}</b> · ${formatWhen(g.created_at)}${isMine(g) ? `<button class="guest-del" data-id="${g.id}">삭제</button>` : ''}</div>
       <div class="guest-msg">${escapeHtml(g.message)}</div>
       ${g.reply ? `<div class="guest-reply"><b>솦</b> ${escapeHtml(g.reply)}</div>` : ''}
     </div>`).join('');
@@ -824,7 +846,7 @@ async function openGuest(){
   document.getElementById('guestError').hidden = true;
   track('request_open');
   if (!sb){ if (guestEntries.length === 0) guestEntries = GUEST_SAMPLE.slice(); renderGuest(); return; }
-  const { data, error } = await sb.from('requests').select('name, message, reply, created_at')
+  const { data, error } = await sb.from('requests').select('id, user_id, name, message, reply, created_at')
     .order('created_at', { ascending: false }).limit(100);
   if (error){ showGuestError('신청 목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); return; }
   guestEntries = data;
@@ -835,19 +857,53 @@ async function sendGuest(e){
   e.preventDefault();
   const name = document.getElementById('guestName').value.trim() || '익명';
   const message = document.getElementById('guestMessage').value.trim();
-  if (!message) return;
+  if (!message){ showGuestError('신청할 내용을 적어 주세요.'); document.getElementById('guestMessage').focus(); return; }
   const btn = document.getElementById('guestSend');
   btn.disabled = true;
   document.getElementById('guestError').hidden = true;
+  const token = newToken();
+  let id = -Date.now();   // 시안에서 쓰는 임시 번호
   if (sb){
-    const { error } = await sb.from('requests').insert({ name: name, message: message });
+    const { data, error } = await sb.from('requests')
+      .insert({ name: name, message: message, token_hash: await sha256Hex(token) }).select('id').single();
     if (error){ showGuestError('신청을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'); btn.disabled = false; return; }
+    id = data.id;
   }
-  guestEntries.unshift({ name: name, message: message, reply: null, created_at: new Date().toISOString() });
+  myRequests[id] = token;
+  saveMyRequests(myRequests);
+  guestEntries.unshift({ id: id, user_id: user ? user.id : null, name: name, message: message, reply: null, created_at: new Date().toISOString() });
   document.getElementById('guestMessage').value = '';
   renderGuest();
   track('request_post');
   setTimeout(() => { btn.disabled = false; }, 30000);   // 연달아 올리지 못하게 30초 쉰다
+}
+// 삭제는 두 번 눌러야 한다: 한 번 누르면 "삭제할까요?"로 바뀌고, 한 번 더 누르면 지운다
+async function onGuestDelete(btn){
+  if (!btn.dataset.sure){
+    btn.dataset.sure = '1'; btn.textContent = '삭제할까요?';
+    setTimeout(() => { if (btn.isConnected){ delete btn.dataset.sure; btn.textContent = '삭제'; } }, 4000);
+    return;
+  }
+  const id = Number(btn.dataset.id);
+  btn.disabled = true;
+  document.getElementById('guestError').hidden = true;
+  if (sb){
+    let ok = false;
+    if (myRequests[id]){
+      const { data, error } = await sb.rpc('delete_request', { p_id: id, p_token: myRequests[id] });
+      ok = !error && data === true;
+    }
+    if (!ok && user){
+      const { data, error } = await sb.from('requests').delete().eq('id', id).select('id');
+      ok = !error && data.length > 0;
+    }
+    if (!ok){ showGuestError('삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); btn.disabled = false; return; }
+  }
+  delete myRequests[id];
+  saveMyRequests(myRequests);
+  guestEntries = guestEntries.filter(g => g.id !== id);
+  renderGuest();
+  track('request_delete');
 }
 
 /* ===== 제출 기록 =====
@@ -1554,6 +1610,7 @@ document.getElementById('requestLink').addEventListener('click', (e) => {
   document.getElementById('sideCol').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 document.getElementById('guestForm').addEventListener('submit', sendGuest);
+document.getElementById('guestList').addEventListener('click', (e) => { const b = e.target.closest('.guest-del'); if (b) onGuestDelete(b); });
 
 // 카드 접기/펼치기
 function setFolded(panelId, folded){
